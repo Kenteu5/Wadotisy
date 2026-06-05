@@ -1,0 +1,868 @@
+/* ============================================
+   WADOTISY — Side Panel Styles
+   Theme: Scrapbook Curiosity
+   Color: Amber/Golden — the color of "what's this?"
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+/* ============================================
+   CSS VARIABLES — Design Tokens
+   ============================================ */
+:root {
+  /* Brand Colors */
+  --w-amber:        #F5A623;
+  --w-amber-light:  #FDE68A;
+  --w-amber-pale:   #FEF3C7;
+  --w-amber-dark:   #B45309;
+  --w-amber-deep:   #78350F;
+
+  /* Paper/Scrapbook Surfaces */
+  --w-paper:        #FDF8F0;
+  --w-paper-warm:   #FAF3E4;
+  --w-paper-aged:   #F3E8D0;
+  --w-paper-card:   #FFFDF9;
+
+  /* Accent Pops */
+  --w-coral:        #F97066;
+  --w-teal:         #2DD4BF;
+  --w-violet:       #A78BFA;
+
+  /* Text */
+  --w-ink:          #2C1810;
+  --w-ink-2:        #4A2F1A;
+  --w-ink-muted:    #9A7B5A;
+  --w-ink-faint:    #C4A882;
+
+  /* Borders / Tape */
+  --w-border:       #E8D5B0;
+  --w-border-dark:  #C9A96E;
+
+  /* Scrapbook Tape Colors */
+  --w-tape-amber:   rgba(245, 166, 35, 0.35);
+  --w-tape-coral:   rgba(249, 112, 102, 0.3);
+  --w-tape-teal:    rgba(45, 212, 191, 0.3);
+
+  /* Typography */
+  --font-display:   'Syne', sans-serif;
+  --font-body:      'DM Sans', sans-serif;
+
+  /* Spacing */
+  --r:              12px;
+  --r-sm:           7px;
+  --r-pill:         100px;
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--w-paper);
+  color: var(--w-ink);
+  height: 100vh;
+  overflow: hidden;
+
+  /* Subtle paper texture via repeating pattern */
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 27px,
+      rgba(196, 168, 130, 0.08) 27px,
+      rgba(196, 168, 130, 0.08) 28px
+    );
+}
+
+/* ============================================
+   LAYOUT SHELL
+   ============================================ */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+}
+
+.main-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: transparent;
+}
+
+/* ============================================
+   TOP BAR — Brand Header
+   ============================================ */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 10px;
+  background-color: var(--w-paper-warm);
+  border-bottom: 2px solid var(--w-border);
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Tape strip decorations on topbar */
+.top-bar::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 20px;
+  width: 48px;
+  height: 10px;
+  background: var(--w-tape-amber);
+  border-radius: 2px;
+  transform: rotate(-1deg);
+}
+
+.top-bar::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: 28px;
+  width: 36px;
+  height: 10px;
+  background: var(--w-tape-teal);
+  border-radius: 2px;
+  transform: rotate(1.5deg);
+}
+
+/* Logo lockup */
+.logo-lockup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  background: var(--w-amber);
+  border-radius: 10px;
+  border: 2px solid var(--w-amber-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* Slight tilt — scrapbook feel */
+  transform: rotate(-2deg);
+  box-shadow: 2px 2px 0 var(--w-amber-dark);
+}
+
+.logo-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--w-ink);
+  letter-spacing: -0.4px;
+  line-height: 1;
+}
+
+.logo-text span {
+  color: var(--w-amber-dark);
+}
+
+.logo-tagline {
+  font-size: 10px;
+  color: var(--w-ink-muted);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+/* Close / pin buttons */
+.top-bar-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.icon-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--w-ink-muted);
+  transition: background 0.15s, color 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--w-paper-aged);
+  color: var(--w-ink);
+}
+
+/* ============================================
+   WADO MASCOT — Scrapbook sticker style
+   ============================================ */
+.wado-sticker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--w-paper-aged);
+  border-bottom: 1px dashed var(--w-border-dark);
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Tape piece on the sticker */
+.wado-sticker::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(0.5deg);
+  width: 52px;
+  height: 10px;
+  background: var(--w-tape-coral);
+  border-radius: 2px;
+}
+
+.wado-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.wado-avatar svg {
+  width: 100%;
+  height: 100%;
+  /* Slight tilt for sticker vibe */
+  transform: rotate(-3deg);
+  filter: drop-shadow(1px 2px 0 rgba(180, 83, 9, 0.2));
+}
+
+.wado-speech {
+  flex: 1;
+  background: var(--w-paper-card);
+  border: 1.5px solid var(--w-border);
+  border-radius: var(--r-sm);
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--w-ink-2);
+  line-height: 1.5;
+  position: relative;
+}
+
+/* Speech bubble tail */
+.wado-speech::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 12px;
+  width: 0; height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 8px solid var(--w-border);
+}
+
+.wado-speech::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 13px;
+  width: 0; height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-right: 7px solid var(--w-paper-card);
+}
+
+.wado-speech strong {
+  font-weight: 600;
+  color: var(--w-amber-dark);
+  font-family: var(--font-display);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 1px;
+}
+
+/* ============================================
+   HEADER — Brand Identity
+   ============================================ */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--w-paper-warm);
+  border-bottom: 2px solid var(--w-border);
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Tape decoration */
+.header::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 24px;
+  width: 40px;
+  height: 10px;
+  background: var(--w-tape-amber);
+  border-radius: 2px;
+  transform: rotate(-1deg);
+}
+
+.header-mascot {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.header-mascot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.header-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--w-ink);
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+}
+
+.header-subtitle {
+  font-size: 11px;
+  color: var(--w-ink-muted);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1;
+}
+
+/* ============================================
+   CONTEXT META PILLS
+   ============================================ */
+.context-meta {
+  display: flex;
+  gap: 5px;
+  padding: 7px 14px;
+  background: var(--w-paper-warm);
+  border-bottom: 1px solid var(--w-border);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  font-size: 10px;
+  font-weight: 500;
+  border: 1.5px solid;
+  font-family: var(--font-body);
+  line-height: 1;
+}
+
+.meta-pill.source {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1D4ED8;
+}
+
+.meta-pill.level {
+  background: var(--w-amber-pale);
+  border-color: #FCD34D;
+  color: var(--w-amber-deep);
+}
+
+.meta-pill.warning {
+  background: #FFF1F2;
+  border-color: #FECDD3;
+  color: #BE123C;
+}
+
+/* ============================================
+   MESSAGES CONTAINER
+   ============================================ */
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: transparent;
+}
+
+/* ============================================
+   MESSAGE BUBBLES — Scrapbook clippings
+   ============================================ */
+.message {
+  animation: slideUp 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.message.user {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.message.assistant {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+/* Mini Wado avatar next to AI replies */
+.msg-avatar {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+
+.msg-avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.message-content {
+  max-width: 82%;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  word-wrap: break-word;
+}
+
+/* User bubble — amber sticky note */
+.message.user .message-content {
+  background: var(--w-amber);
+  color: var(--w-ink-deep, #1C0A00);
+  border-radius: 12px 12px 3px 12px;
+  border: 1.5px solid var(--w-amber-dark);
+  font-weight: 500;
+  box-shadow: 2px 2px 0 rgba(120, 53, 15, 0.18);
+}
+
+/* AI bubble — paper card clipping */
+.message.assistant .message-content {
+  background: var(--w-paper-card);
+  color: var(--w-ink);
+  border-radius: 3px 12px 12px 12px;
+  border: 1.5px solid var(--w-border);
+  position: relative;
+  box-shadow: 2px 2px 0 rgba(196, 168, 130, 0.4);
+
+  /* Torn paper edge effect top-right */
+  border-top-right-radius: 12px;
+}
+
+/* Tape on AI message */
+.message.assistant .message-content::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: 16px;
+  width: 32px;
+  height: 9px;
+  background: var(--w-tape-amber);
+  border-radius: 2px;
+  transform: rotate(-1.5deg);
+}
+
+/* ============================================
+   QUICK QUESTION CHIPS
+   ============================================ */
+.chips-container {
+  padding: 2px 14px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  background: var(--w-paper-card);
+  border: 1.5px solid var(--w-border-dark);
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--w-ink-2);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  box-shadow: 1px 1px 0 rgba(196, 168, 130, 0.5);
+}
+
+.quick-chip:hover {
+  background: var(--w-amber-pale);
+  border-color: var(--w-amber);
+  color: var(--w-amber-deep);
+  transform: translateY(-1px);
+}
+
+.quick-chip:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   INPUT AREA
+   ============================================ */
+.chat-input-area {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  border-top: 2px dashed var(--w-border-dark);
+  background: var(--w-paper-warm);
+  flex-shrink: 0;
+  align-items: center;
+}
+
+#chatInput {
+  flex: 1;
+  padding: 9px 13px;
+  border: 1.5px solid var(--w-border-dark);
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-family: var(--font-body);
+  background: var(--w-paper-card);
+  color: var(--w-ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#chatInput::placeholder {
+  color: var(--w-ink-faint);
+  font-style: italic;
+  font-size: 12px;
+}
+
+#chatInput:focus {
+  border-color: var(--w-amber);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.18);
+}
+
+/* Send button */
+.send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--w-amber);
+  border: 2px solid var(--w-amber-dark);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 2px 2px 0 var(--w-amber-dark);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.send-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 2px 3px 0 var(--w-amber-dark);
+}
+
+.send-btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 var(--w-amber-dark);
+}
+
+.send-btn svg {
+  width: 15px;
+  height: 15px;
+  color: var(--w-ink);
+}
+
+/* Also keep .btn for backward-compat */
+.btn {
+  padding: 9px 14px;
+  border-radius: var(--r-pill);
+  background: var(--w-amber);
+  color: var(--w-ink);
+  border: 1.5px solid var(--w-amber-dark);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  font-family: var(--font-body);
+  box-shadow: 2px 2px 0 var(--w-amber-dark);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 2px 3px 0 var(--w-amber-dark);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 var(--w-amber-dark);
+}
+
+/* ============================================
+   LOADING INDICATOR — Wado is reading
+   ============================================ */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--w-paper-card);
+  border: 1.5px solid var(--w-border);
+  border-radius: 3px 12px 12px 12px;
+  max-width: 82%;
+  box-shadow: 2px 2px 0 rgba(196, 168, 130, 0.4);
+}
+
+.loading-text {
+  font-size: 12px;
+  color: var(--w-ink-muted);
+  font-style: italic;
+}
+
+/* Bouncing dots */
+.loading-dots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.loading-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--w-amber);
+  border-radius: 50%;
+  animation: bounce-dot 1.1s ease-in-out infinite;
+}
+
+.loading-dot:nth-child(2) { animation-delay: 0.18s; background: var(--w-coral); }
+.loading-dot:nth-child(3) { animation-delay: 0.36s; background: var(--w-teal); }
+
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+  40%            { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Old spinner kept for compat but hidden */
+.spinner { display: none; }
+
+/* ============================================
+   THINKING BUBBLE — AI is generating
+   ============================================ */
+.message.thinking {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.message.thinking .message-content {
+  background: var(--w-paper-card);
+  color: var(--w-ink);
+  border-radius: 3px 12px 12px 12px;
+  border: 1.5px solid var(--w-border);
+  position: relative;
+  box-shadow: 2px 2px 0 rgba(196, 168, 130, 0.4);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 10px 12px;
+}
+
+.thinking-dots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.thinking-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--w-amber);
+  border-radius: 50%;
+  animation: bounce-dot 1.1s ease-in-out infinite;
+}
+
+.thinking-dot:nth-child(2) { animation-delay: 0.18s; background: var(--w-coral); }
+.thinking-dot:nth-child(3) { animation-delay: 0.36s; background: var(--w-teal); }
+
+/* ============================================
+   SUGGESTIONS CONTAINER — Context-aware chips
+   ============================================ */
+.suggestions-container {
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+  background: transparent;
+  border-top: 1px solid var(--w-border);
+}
+
+.suggestion-btn {
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--w-border-dark);
+  background: var(--w-paper-card);
+  color: var(--w-ink);
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 1px 1px 0 rgba(196, 168, 130, 0.3);
+}
+
+.suggestion-btn:hover {
+  background: var(--w-amber-pale);
+  border-color: var(--w-amber);
+  box-shadow: 1px 2px 0 rgba(245, 166, 35, 0.3);
+  transform: translateY(-1px);
+}
+
+.suggestion-btn:active {
+  transform: translateY(0);
+  box-shadow: 0px 0px 0 rgba(245, 166, 35, 0.3);
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+  padding: 32px 24px;
+  gap: 12px;
+}
+
+.empty-state-mascot {
+  width: 72px;
+  height: 72px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%       { transform: translateY(-6px) rotate(2deg); }
+}
+
+.empty-state-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--w-ink);
+  letter-spacing: -0.3px;
+}
+
+.empty-state-desc {
+  font-size: 12.5px;
+  color: var(--w-ink-muted);
+  line-height: 1.6;
+  max-width: 200px;
+  font-weight: 300;
+}
+
+/* Tape strips on empty state card */
+.empty-tape {
+  width: 48px;
+  height: 12px;
+  background: var(--w-tape-amber);
+  border-radius: 3px;
+  margin: -4px auto 4px;
+  transform: rotate(-1deg);
+}
+
+/* ============================================
+   SCROLLBARS — Subtle, warm
+   ============================================ */
+.messages-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: var(--w-border-dark);
+  border-radius: 4px;
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+  background: var(--w-amber);
+}
+
+/* ============================================
+   READING LEVEL BADGE
+   ============================================ */
+.reading-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.1s;
+  border: 1.5px solid;
+}
+
+.reading-badge:hover { transform: translateY(-1px); }
+
+.reading-badge.easy {
+  background: #DCFCE7; border-color: #86EFAC; color: #15803D;
+}
+.reading-badge.medium {
+  background: var(--w-amber-pale); border-color: #FCD34D; color: var(--w-amber-deep);
+}
+.reading-badge.hard {
+  background: #FFF1F2; border-color: #FECDD3; color: #BE123C;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 360px) {
+  .message-content { max-width: 90%; }
+  .logo-text { font-size: 14px; }
+}

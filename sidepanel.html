@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width: initial-scale=1.0">
+  <title>Wadotisy - Explain This</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header with Mascot and Branding -->
+    <div class="header">
+      <div class="header-mascot" id="headerMascot">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" rx="10" fill="#F5A623"/>
+          <rect x="2" y="2" width="40" height="40" rx="8" fill="#FDE68A"/>
+          <circle cx="14" cy="18" r="3" fill="#2C1810"/>
+          <circle cx="30" cy="18" r="3" fill="#2C1810"/>
+          <path d="M12 28C14 30 18 30 22 28C26 30 30 30 32 28" stroke="#2C1810" stroke-width="2" stroke-linecap="round"/>
+          <rect x="11" y="10" width="4" height="2" rx="1" fill="#F5A623"/>
+          <rect x="29" y="10" width="4" height="2" rx="1" fill="#F5A623"/>
+        </svg>
+      </div>
+      <div class="header-brand">
+        <div class="header-title">Wadotisy</div>
+        <div class="header-subtitle">your reading pal</div>
+      </div>
+    </div>
+
+    <!-- Messages Container -->
+    <div id="messagesContainer" class="messages-container">
+      <!-- Messages will be added here -->
+    </div>
+
+    <!-- Suggestions Container -->
+    <div id="suggestionsContainer" class="suggestions-container" style="display: none;">
+      <!-- Suggestions will be added here -->
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chat-input-area">
+      <input 
+        type="text" 
+        id="chatInput" 
+        placeholder="Ask anything..."
+        autocomplete="off"
+      >
+      <button id="sendBtn" class="send-btn" aria-label="Send">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Load configuration first, then API handler, then UI logic -->
+  <script src="config.js"></script>
+  <script src="groq.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
